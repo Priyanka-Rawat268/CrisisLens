@@ -1,0 +1,32 @@
+# Core & Contracts
+pydantic>=2.10.0
+pydantic-settings>=2.7.0
+python-dotenv>=1.0.1
+
+# Decision Engine (Priority 1)
+ortools>=9.11
+networkx>=3.4
+osmnx>=2.0
+shapely>=2.0
+numpy>=2.1
+
+# Database (PostGIS + pgvector)
+sqlalchemy>=2.0
+psycopg[binary]>=3.2
+geoalchemy2>=0.15
+pgvector>=0.3
+
+# API & GenAI / RAG (Synopsis Section 5.2)
+fastapi>=0.115
+uvicorn[standard]>=0.32
+PyJWT>=2.10
+httpx>=0.28
+pymupdf>=1.25
+langgraph>=0.2
+google-genai>=1.0
+
+# Testing & Demo Console
+pytest>=8.3
+streamlit>=1.40
+folium>=0.18
+streamlit-folium>=0.23

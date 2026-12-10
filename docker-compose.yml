@@ -1,0 +1,23 @@
+services:
+  db:
+    build:
+      context: ./docker/postgres
+    container_name: crisislens-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-crisislens}
+      POSTGRES_USER: ${POSTGRES_USER:-crisislens}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-crisislens}
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./src/db/schema.sql:/docker-entrypoint-initdb.d/01_schema.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-crisislens} -d ${POSTGRES_DB:-crisislens}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  pgdata:

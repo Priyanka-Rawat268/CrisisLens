@@ -3,5 +3,7 @@
 .venv/
 venv/
 __pycache__/
+.pytest_cache/
 *.pyc
 output/*.json
+data/osm_cache/
